@@ -12,6 +12,7 @@ import {
   Maximize2,
   Pencil,
   Plus,
+  ScanLine,
   Share2,
   Trash2,
   UserPlus,
@@ -21,6 +22,7 @@ import {DotRevealOverlay} from './components/DotRevealOverlay';
 import {InfoAndFaqSection} from './components/InfoAndFaqSection';
 import {LogoMark} from './components/LogoMark';
 import {ProfileQRCode} from './components/ProfileQRCode';
+import {QRScannerModal} from './components/QRScannerModal';
 import {usePWAInstall} from './hooks/usePWAInstall';
 import {enterFullScreen, isFullScreenActive} from './utils/fullscreen';
 import {
@@ -165,6 +167,7 @@ export default function App() {
   const [fullScreen, setFullScreen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [showInstallGuide, setShowInstallGuide] = useState(false);
+  const [scannerOpen, setScannerOpen] = useState(false);
   const {isInstallable, isInstalled, isIOS, install} = usePWAInstall();
   const latestHeadingRef = useRef<HTMLInputElement | null>(null);
   const nameInputRef = useRef<HTMLInputElement | null>(null);
@@ -328,6 +331,12 @@ export default function App() {
     window.scrollTo({top: 0, behavior: 'smooth'});
   };
 
+  const handleScanProfile = (profile: SharedProfileData) => {
+    setScannerOpen(false);
+    setSharedProfile(profile);
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  };
+
   const handleShare = async () => {
     const url = shareUrl;
     const shareText =
@@ -395,7 +404,20 @@ export default function App() {
           </h1>
         </div>
 
-        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setScannerOpen(true)}
+            aria-label="Scan QR code"
+            title="Scan"
+            className="inline-flex items-center justify-center gap-1.5 min-w-[40px] min-h-[40px] px-2 rounded-full text-purple-500 hover:text-orange-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-200 transition-colors whitespace-nowrap shrink-0"
+          >
+            <ScanLine className="w-5 h-5 shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline text-sm font-medium">
+              Scan
+            </span>
+          </button>
+
           <button
             type="button"
             onClick={handleShare}
@@ -803,6 +825,13 @@ export default function App() {
 
       {showCreateAnim && (
         <DotRevealOverlay onComplete={handleRevealComplete} />
+      )}
+
+      {scannerOpen && (
+        <QRScannerModal
+          onClose={() => setScannerOpen(false)}
+          onScanProfile={handleScanProfile}
+        />
       )}
 
       {!sharedProfile && <InfoAndFaqSection />}
