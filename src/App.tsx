@@ -14,6 +14,7 @@ import {
   Plus,
   Share2,
   Trash2,
+  UserPlus,
   X,
 } from 'lucide-react';
 import {DotRevealOverlay} from './components/DotRevealOverlay';
@@ -313,8 +314,10 @@ export default function App() {
     window.scrollTo({top: 0, behavior: 'smooth'});
   };
 
-  const handleExitSharedView = () => {
+  const handleMakeOwnProfile = () => {
     setSharedProfile(null);
+    setCreatedView(false);
+    setEmptyNotice(false);
     if (window.location.hash) {
       window.history.replaceState(
         null,
@@ -322,6 +325,7 @@ export default function App() {
         `${window.location.pathname}${window.location.search}`
       );
     }
+    window.scrollTo({top: 0, behavior: 'smooth'});
   };
 
   const handleShare = async () => {
@@ -445,16 +449,7 @@ export default function App() {
               <h2 className="scan-get-label text-base font-semibold tracking-tight">
                 {sharedProfile ? 'Shared Profile' : 'Profile'}
               </h2>
-              {sharedProfile ? (
-                <button
-                  type="button"
-                  onClick={handleExitSharedView}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-purple-600 hover:text-orange-500 min-h-[40px] px-2 transition-colors whitespace-nowrap shrink-0"
-                >
-                  <Pencil className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  My Profile
-                </button>
-              ) : (
+              {!sharedProfile && (
                 <button
                   type="button"
                   onClick={() => setCreatedView(false)}
@@ -466,7 +461,7 @@ export default function App() {
               )}
             </div>
 
-            <dl className="flex flex-col gap-5">
+            <dl className="flex flex-col gap-5 select-text">
               {filledEntries.map((entry) => (
                 <div
                   key={entry.id}
@@ -498,6 +493,17 @@ export default function App() {
             </dl>
 
             <ProfileQRCode value={shareUrl} />
+
+            {sharedProfile && (
+              <button
+                type="button"
+                onClick={handleMakeOwnProfile}
+                className="scan-get-btn-primary mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-[15px] font-semibold min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-300"
+              >
+                <UserPlus className="w-4 h-4 shrink-0" aria-hidden="true" />
+                Make your profile
+              </button>
+            )}
           </div>
         ) : (
           <form onSubmit={handleCreate} className="flex flex-col gap-6">
