@@ -1,0 +1,6 @@
+{
+  "name": "scan&get",
+  "description": "Cursive scan&get title styled at the very top in a blend of orange, light purple, and white.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+  }
+
+  body {
+    background-color: #ffffff;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-cursive-brand {
+  font-family: "Dancing Script", cursive;
+}
+
+.page-canvas {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #ffffff;
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+  padding-bottom: max(3.5rem, env(safe-area-inset-bottom));
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+}
+
+.scan-get-wordmark {
+  font-family: "Dancing Script", cursive;
+  font-weight: 700;
+  font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  padding-left: 0.08em;
+  padding-right: 0.15em;
+  padding-bottom: 0.08em;
+  background-image: linear-gradient(
+    95deg,
+    #fb923c 0%,
+    #fdba74 28%,
+    #d8b4fe 62%,
+    #a855f7 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.scan-get-label {
+  display: inline-block;
+  width: fit-content;
+  background-image: linear-gradient(90deg, #f97316 0%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.scan-get-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.45rem 0;
+  background: transparent;
+  border: 0;
+}
+
+.scan-get-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 9999px;
+  background-image: linear-gradient(90deg, #fdba74 0%, #e9d5ff 55%, #c084fc 100%);
+  transition: height 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-image 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scan-get-line:focus-within::after {
+  height: 2px;
+  background-image: linear-gradient(90deg, #fb923c 0%, #c084fc 55%, #9333ea 100%);
+}
+
+.scan-get-input {
+  color: #ea580c;
+  caret-color: #a855f7;
+  background: transparent;
+  border: 0;
+}
+
+.scan-get-btn-primary {
+  background-image: linear-gradient(95deg, #fb923c 0%, #c084fc 60%, #a855f7 100%);
+  color: #ffffff;
+  transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scan-get-btn-primary:hover {
+  opacity: 0.92;
+}
+
+.scan-get-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.scan-get-btn-outline {
+  position: relative;
+  background: #ffffff;
+  padding: 1.5px;
+  background-image: linear-gradient(95deg, #fdba74 0%, #c084fc 60%, #a855f7 100%);
+  transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scan-get-btn-outline:hover {
+  opacity: 0.9;
+}
+
+.scan-get-btn-outline:active {
+  transform: scale(0.98);
+}
+
+.scan-get-btn-outline-inner {
+  background-color: #ffffff;
+  color: #9333ea;
+}
+
+.scan-get-heading-input {
+  color: transparent;
+  caret-color: #a855f7;
+  background: transparent;
+  border: 0;
+}
+
+.scan-get-heading-input::selection {
+  background-color: rgba(192, 132, 252, 0.25);
+  color: transparent;
+}
+
+.scan-get-heading-mirror {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: clip;
+  background-image: linear-gradient(90deg, #f97316 0%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.scan-get-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #a855f7;
+  font-weight: 600;
+  transition: color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scan-get-add-btn:hover {
+  color: #f97316;
+}
+
+.scan-get-add-btn:active {
+  transform: scale(0.98);
+}
+
+.dot-reveal-backdrop {
+  background-color: rgba(255, 255, 255, 0.28);
+  -webkit-backdrop-filter: blur(24px) saturate(1.15);
+  backdrop-filter: blur(24px) saturate(1.15);
+  animation: dotBackdropIn 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dot-reveal-caption {
+  padding: 1.5rem 2.75rem;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.68) 48%,
+    rgba(255, 255, 255, 0) 76%
+  );
+}
+
+.dot-reveal-title {
+  background-image: linear-gradient(95deg, #c2410c 0%, #9333ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes dotBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
